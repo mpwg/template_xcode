@@ -1,0 +1,105 @@
+require "fileutils"
+require "shellwords"
+
+default_platform(:ios)
+
+REPO_ROOT = File.expand_path("..", __dir__)
+PROJECT_PATH = File.join(REPO_ROOT, "TemplateApp.xcodeproj")
+SCHEME = "TemplateApp"
+UNIT_TEST_SCHEME = "TemplateApp-UnitTests"
+SCREENSHOT_SCHEME = "TemplateAppScreenshots"
+APP_IDENTIFIER = ENV.fetch("APP_IDENTIFIER", "org.example.templateapp")
+
+platform :ios do
+  desc "Run local tests"
+  lane :tests do
+    sh(File.join(REPO_ROOT, "scripts/run_xcode_tests.sh"))
+  end
+
+  desc "Check release prerequisites"
+  lane :verify_release do |options|
+    version = options[:version].to_s
+    UI.user_error!("version must use the X.Y.Z format") unless version.match?(/\A\d+\.\d+\.\d+\z/)
+    UI.user_error!("fastlane/metadata is missing") unless Dir.exist?(File.join(REPO_ROOT, "fastlane/metadata"))
+    UI.message("Release #{version} is formally prepared.")
+  end
+
+  desc "Upload a TestFlight build"
+  lane :beta do |options|
+    changelog = options[:changelog].to_s
+    UI.user_error!("changelog is required") if changelog.empty?
+
+    ensure_release_secrets!
+    api_key = connect_api_key
+    match(type: "appstore", readonly: true, app_identifier: APP_IDENTIFIER, api_key: api_key)
+    build_app(
+      project: PROJECT_PATH,
+      scheme: SCHEME,
+      export_method: "app-store",
+      xcargs: telemetry_build_settings
+    )
+    upload_to_testflight(api_key: api_key, changelog: changelog, skip_waiting_for_build_processing: true)
+  end
+
+  desc "Upload an App Store build"
+  lane :release do |options|
+    version = options[:version].to_s
+    UI.user_error!("version must use the X.Y.Z format") unless version.match?(/\A\d+\.\d+\.\d+\z/)
+
+    ensure_release_secrets!
+    api_key = connect_api_key
+    match(type: "appstore", readonly: true, app_identifier: APP_IDENTIFIER, api_key: api_key)
+    build_app(
+      project: PROJECT_PATH,
+      scheme: SCHEME,
+      export_method: "app-store",
+      xcargs: telemetry_build_settings
+    )
+    upload_to_app_store(
+      api_key: api_key,
+      app_identifier: APP_IDENTIFIER,
+      force: true,
+      submit_for_review: false
+    )
+  end
+
+  desc "Run the screenshot smoke test"
+  lane :validate_screenshot_seed do
+    sh(
+      "xcodebuild test " \
+      "-project #{PROJECT_PATH.shellescape} " \
+      "-scheme #{SCREENSHOT_SCHEME.shellescape} " \
+      "-destination 'platform=iOS Simulator,name=iPhone 17' " \
+      "-only-testing:TemplateAppUITests/TemplateAppScreenshotTests/testLaunchScreenRenders " \
+      "CODE_SIGNING_ALLOWED=NO"
+    )
+  end
+end
+
+def ensure_release_secrets!
+  required = %w[
+    APPLE_DEVELOPER_TEAM_ID
+    APP_STORE_CONNECT_ISSUER_ID
+    APP_STORE_CONNECT_KEY_ID
+    APP_STORE_CONNECT_PRIVATE_KEY
+    MATCH_GIT_URL
+    MATCH_PASSWORD
+  ]
+  missing = required.select { |name| ENV[name].to_s.empty? }
+  UI.user_error!("Missing secrets: #{missing.join(', ')}") unless missing.empty?
+end
+
+def connect_api_key
+  app_store_connect_api_key(
+    key_id: ENV.fetch("APP_STORE_CONNECT_KEY_ID"),
+    issuer_id: ENV.fetch("APP_STORE_CONNECT_ISSUER_ID"),
+    key_content: ENV.fetch("APP_STORE_CONNECT_PRIVATE_KEY")
+  )
+end
+
+def telemetry_build_settings
+  [
+    "TEMPLATE_APP_SENTRY_DSN=#{ENV.fetch('TEMPLATE_APP_SENTRY_DSN', '')}",
+    "TEMPLATE_APP_TELEMETRY_APP_ID=#{ENV.fetch('TEMPLATE_APP_TELEMETRY_APP_ID', '')}"
+  ].join(" ")
+end

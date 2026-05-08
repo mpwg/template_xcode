@@ -1,0 +1,7 @@
+# Architecture-critical files require owner review.
+/docs/architecture/** @your-github-team
+/.template-app/** @your-github-team
+/scripts/check_architecture.sh @your-github-team
+/.swiftlint.yml @your-github-team
+/.github/workflows/** @your-github-team
+/Configuration/** @your-github-team
