@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		09A941B6F1414DAA960D68DD /* TelemetryDeck in Frameworks */ = {isa = PBXBuildFile; productRef = DB3AB0D0FAFD4335A5E3 /* TelemetryDeck */; };
+		40910D392FADF69300EFB010 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 40910D382FADF69300EFB010 /* Localizable.xcstrings */; };
 		95683B03164E4D24A95AF319 /* Sentry in Frameworks */ = {isa = PBXBuildFile; productRef = 503898F35A414F31828DCC6E /* Sentry */; };
 /* End PBXBuildFile section */
 
@@ -32,6 +33,7 @@
 		404862EC2FA904E800F82D13 /* TemplateApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TemplateApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		404862FD2FA904E900F82D13 /* TemplateAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TemplateAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		404863072FA904E900F82D13 /* TemplateAppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TemplateAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		40910D382FADF69300EFB010 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = Localizable.xcstrings; path = TemplateApp/Localizable.xcstrings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -95,6 +97,7 @@
 		404862E32FA904E800F82D13 = {
 			isa = PBXGroup;
 			children = (
+				40910D382FADF69300EFB010 /* Localizable.xcstrings */,
 				404862EE2FA904E800F82D13 /* TemplateApp */,
 				404863002FA904E900F82D13 /* TemplateAppTests */,
 				4048630A2FA904E900F82D13 /* TemplateAppUITests */,
@@ -238,6 +241,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				40910D392FADF69300EFB010 /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -446,6 +450,7 @@
 				ONLY_ACTIVE_ARCH = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 6.0;
 			};
@@ -503,6 +508,7 @@
 				MTL_FAST_MATH = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 6.0;
 			};
 			name = Release;
