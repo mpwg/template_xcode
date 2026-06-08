@@ -664,7 +664,7 @@
 			repositoryURL = "https://github.com/TelemetryDeck/SwiftSDK";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 2.12.0;
+				minimumVersion = 2.14.1;
 			};
 		};
 		85D581FB19214C38B289D2B3 /* XCRemoteSwiftPackageReference "sentry-cocoa" */ = {
