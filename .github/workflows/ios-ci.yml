@@ -118,7 +118,7 @@ jobs:
           echo "xcode-cache-version=$cache_version" >> "$GITHUB_OUTPUT"
 
       - name: Restore SwiftPM cache
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: .xcode-derived-data/SourcePackages
           key: swiftpm-${{ runner.os }}-xcode-${{ steps.xcode-version.outputs.xcode-cache-version }}-${{ hashFiles('TemplateApp.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
@@ -126,7 +126,7 @@ jobs:
             swiftpm-${{ runner.os }}-xcode-${{ steps.xcode-version.outputs.xcode-cache-version }}-
 
       - name: Restore Xcode build cache
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: |
             .xcode-derived-data/Build
@@ -165,7 +165,7 @@ jobs:
           xcode-select -p
 
       - name: Restore SwiftPM cache
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: |
             ${{ env.SWIFTPM_CACHE_PATH }}
@@ -228,7 +228,7 @@ jobs:
           xcode-select -p
 
       - name: Restore SwiftPM cache
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: |
             ${{ env.SWIFTPM_CACHE_PATH }}
